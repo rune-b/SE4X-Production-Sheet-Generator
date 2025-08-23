@@ -221,7 +221,7 @@
     }
 
     table#productionSheet tr.technologySpendingRP {
-      height: 4em;
+      height: auto;
       vertical-align: top;
     }
 
@@ -262,10 +262,8 @@
 
     #shipTechnologySheet {
       break-before: always;
-      page-break-before: always;
       clear: both;
     }
-
 
     table.technologySheet thead {
       border: none;
@@ -785,6 +783,12 @@
         <li><label><input type="checkbox" id="smartScientists">20. Smart Scientists</label></li>
       </ul>
 
+      <h2>All Good Things</h2>
+      <ul>
+        <li><label><input type="checkbox" id="logisticCenters">1. Logistic Centers</label></li>
+        <li><label><input type="checkbox" id="temporalCenters">2. Temporal Centers</label></li>
+      </ul>
+
       <a class="aboutLink" href='https://github.com/rune-b/SE4X-Production-Sheet-Generator' target="__blank">About</a>
     </div>
   </div>
@@ -803,12 +807,42 @@
               </tr>
             </thead>
             <tbody class="production">
+              <tr class="carry-over enable_logisticCenters">
+                <th>LP Carry over</th>
+                <td></td>
+              </tr>
+              <tr class="enable_logisticCenters">
+                <th>+ Logistic Center LPs</th>
+                <td></td>
+              </tr>
+              <tr class="lpGroupSpending enable_logisticCenters">
+                <th>- LP Groups</th>
+                <td></td>
+              </tr>
+              <tr class="maintenanceLP enable_logisticCenters">
+                <th>- Maintenance</th>
+                <td></td>
+              </tr>
+              <tr class="turnOrderLP enable_logisticCenters">
+                <th>- Turn order bid</th>
+                <td></td>
+              </tr>
+              <tr class="sum header enable_logisticCenters">
+                <th>Remaining LP</th>
+                <td></td>
+              </tr>
+
+              <tr class="divider enable_logisticCenters">
+                <td></td>
+                <td></td>
+              </tr>
+
               <tr class="carry-over">
-                <th>Carry over from last turn</th>
+                <th>CP Carry over</th>
                 <td></td>
               </tr>
               <tr>
-                <th>+ Colony CPs</th>
+                <th>+ Colony<span class="enable_researchCenters">/Facility</span> CPs</th>
                 <td></td>
               </tr>
               <tr>
@@ -819,19 +853,19 @@
                 <th>+ MS Pipeline CPs</th>
                 <td></td>
               </tr>
-              <tr class="enable_researchCenters">
-                <th>+ Industrial Center CPs</th>
-                <td></td>
-              </tr>
               <tr class="sum header">
                 <th>Total CP</th>
                 <td></td>
               </tr>
-              <tr class="disable_noMaintenance">
+              <tr class="enable_logisticCenters">
+                <th>- 3x Penalty LP</th>
+                <td></td>
+              </tr>
+              <tr class="disable_noMaintenance disable_logisticCenters">
                 <th>- Maintenance</th>
                 <td></td>
               </tr>
-              <tr>
+              <tr class="disable_logisticCenters">
                 <th>- Turn order bid</th>
                 <td></td>
               </tr>
@@ -845,13 +879,13 @@
               </tr>
               <tr class="disable_researchCenters shipSpending">
                 <th class='purchases'>- Ship spending
-                  <div class='freeTroopsReminder enable_groundCombat'>Don't forget to add free troops</div>
+                  <div class='freeTroopsReminder enable_groundCombat'>1 free troop per 3 colonies</div>
                 </th>
                 <td></td>
               </tr>
               <tr class="enable_researchCenters shipSpending">
                 <th class='purchases'>- Purchases
-                  <div class='freeTroopsReminder enable_groundCombat'>Don't forget to add free troops</div>
+                  <div class='freeTroopsReminder enable_groundCombat'>1 free troop per 3 colonies</div>
                 </th>
                 <td></td>
               </tr>
@@ -879,15 +913,11 @@
 
               <tr class="carry-over enable_researchCenters">
                 <!--<th class="group" rowspan="6">Research</th>-->
-                <th>Carry over from last turn</th>
+                <th>RP Carry over</th>
                 <td></td>
               </tr>
               <tr class="enable_researchCenters">
-                <th>+ Research Center RPs</th>
-                <td></td>
-              </tr>
-              <tr class="sum header enable_researchCenters">
-                <th>Total RP</th>
+                <th>+ Colony/Facility RPs</th>
                 <td></td>
               </tr>
               <tr class="technologySpendingRP enable_researchCenters">
@@ -895,9 +925,38 @@
                 <td></td>
               </tr>
               <tr class="sum header enable_researchCenters">
-                <th>Remaining RP</th>
+                <th>Remaining RP (<= 30)</th>
                 <td></td>
               </tr>
+
+              <tr class="divider enable_logisticCenters">
+                <td></td>
+                <td></td>
+              </tr>
+
+              <tr class="carry-over enable_temporalCenters">
+                <!--<th class="group" rowspan="6">Research</th>-->
+                <th>TP Carry over</th>
+                <td></td>
+              </tr>
+              <tr class="enable_temporalCenters">
+                <th>+ Colony/Facility TPs</th>
+                <td></td>
+              </tr>
+              <tr class="technologySpendingRP enable_temporalCenters">
+                <th>- TP spending</th>
+                <td></td>
+              </tr>
+              <tr class="sum header enable_temporalCenters">
+                <th>Remaining TP</th>
+                <td></td>
+              </tr>
+
+              <tr class="divider enable_temporalCenters">
+                <td></td>
+                <td></td>
+              </tr>
+
               <tr id="growColoniesReminder" class="enable_growColoniesReminder">
                 <td colspan="1"><span>Grow Colonies</span><span>Grow Colonies</span><span>Grow Colonies</span></td>
               </tr>
@@ -906,7 +965,9 @@
         </div>
       </div>
     </div>
+  </div>
 
+  <div id="empireTechnologySheet" class="page">
     <div id="techContainer">
       <h1>Technology Progression &mdash; Circle numbers as technology is purchased</h1>
       <table class="technologyProgression">
@@ -1046,8 +1107,6 @@
             </td>
           </tr>
       </table>
-
-
       <table class="technologyProgression">
         <thead>
           <tr>
@@ -1222,7 +1281,6 @@
       </table>
     </div>
   </div>
-
 
   <div id="shipTechnologySheet" class="page">
     <h1>Ship Technology Sheet (Circle the Current Technology Level when the Group is built)</h1>
